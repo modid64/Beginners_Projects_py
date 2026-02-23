@@ -1,0 +1,45 @@
+letters = {
+    "F":"Friends",
+    "L":"Lovers",
+    "A":"Affectionate",
+    "M":"Marriage",
+    "E":"Ennemies",
+    "S":"Siblings",
+}
+
+is_playing = True 
+
+try:
+    while is_playing:
+        player1 = str(input("Enter username: ")).strip()
+        player2 = str(input("Enter username: ")).strip()
+
+        #Input validation 
+        if player1 == "" or player2 == "":
+            print("Username cannot be empty. ") 
+            continue
+        
+        #Common letters check
+        if player1.isalnum() and player2.isalnum():
+            for i in player1:
+                 for j in player2:
+                    if i == j: #Match on player's username 
+                        player1.replace(i, "")
+                        player1.replace(j, "")
+        
+        counter = len(player1)+len(player2)
+
+        for _ in range(counter):
+            for keys in letters.keys():
+                secret_word = keys
+
+
+        else:
+            print("Please enter only letters. ")
+
+
+
+
+except KeyboardInterrupt:
+    print("Thanks. Good Bye. ")
+
